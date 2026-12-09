@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ethical Hacking Mini Project Report - ExtensionLedger</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 22mm 20mm 22mm 20mm;
+    }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #111827;
+      line-height: 1.6;
+      font-size: 12pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover-page {
+      text-align: center;
+      page-break-after: always;
+      padding-top: 8mm;
+    }
+    .vtu-header {
+      font-size: 15pt;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .vtu-sub {
+      font-size: 12.5pt;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+    .logo-placeholder {
+      display: inline-block;
+      border: 1px dashed #9ca3af;
+      padding: 10px 18px;
+      margin: 10px auto 18px auto;
+      font-size: 9.5pt;
+      color: #4b5563;
+      border-radius: 6px;
+    }
+    .course-title {
+      font-size: 14pt;
+      font-weight: bold;
+      margin: 12px 0 6px 0;
+    }
+    .project-title {
+      font-size: 16pt;
+      font-weight: bold;
+      color: #0f172a;
+      margin: 10px 0 20px 0;
+      padding: 0 10px;
+    }
+    .fulfilment {
+      font-size: 11.5pt;
+      font-style: italic;
+      margin: 0 auto 26px auto;
+      max-width: 88%;
+    }
+    .meta-block {
+      margin: 16px 0;
+      font-size: 12pt;
+    }
+    .meta-label {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .college-footer {
+      margin-top: 28px;
+      font-size: 11.5pt;
+    }
+    .college-name {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 6px 0;
+    }
+    .toc-page {
+      page-break-after: always;
+    }
+    .section-break {
+      page-break-before: always;
+    }
+    h1.section-heading {
+      font-size: 15pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 4px;
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    h2.sub-heading {
+      font-size: 12.5pt;
+      font-weight: bold;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+    p {
+      text-align: justify;
+      margin: 0 0 11px 0;
+    }
+    ul, ol {
+      margin: 6px 0 12px 22px;
+    }
+    li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 10.5pt;
+    }
+    th, td {
+      border: 1px solid #374151;
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f3f4f6;
+      font-weight: bold;
+    }
+    .figure-block {
+      margin: 16px 0 22px 0;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+    .figure-block img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .figure-popup img {
+      max-width: 360px;
+    }
+    .figure-caption {
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #334155;
+      margin-top: 6px;
+    }
+    .code-summary {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      padding: 10px 14px;
+      font-family: "Courier New", monospace;
+      font-size: 9.5pt;
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <div class="cover-page">
+    <div class="vtu-header">VISVESVARAYA TECHNOLOGICAL UNIVERSITY</div>
+    <div class="vtu-sub">BELGAUM-590014</div>
+
+    <div class="logo-placeholder">[Insert VTU Emblem Here]</div>
+
+    <div class="course-title">Ethical Hacking Mini Project</div>
+    <div class="project-title">
+      &ldquo;ExtensionLedger: Browser Extension Security Auditing, Attack-Surface Analysis &amp; Threat Forensics&rdquo;
+    </div>
+
+    <div class="fulfilment">
+      A Mini-project report submitted in partial fulfilment of the requirements for the award of the degree of Master of Computer Application of Visvesvaraya Technological University, Belgaum
+    </div>
+
+    <div class="meta-block">
+      <div class="meta-label">Submitted By:</div>
+      <div>[Your Full Name] ([Your USN])</div>
+    </div>
+
+    <div class="meta-block">
+      <div class="meta-label">Under the Guidance of:</div>
+      <div>Assistant Professor<br><strong>Ushashree R.</strong><br>Dept. Of MCA, DSATM</div>
+    </div>
+
+    <div class="logo-placeholder">[Insert DSI / DSATM Emblem Here]</div>
+
+    <div class="college-footer">
+      <div><strong>Department of Master of Computer Applications</strong></div>
+      <div class="college-name">DAYANANDA SAGAR ACADEMY OF TECHNOLOGY AND MANAGEMENT</div>
+      <div>Opp. Art of Living, Udayapura, Kanakpura Road, Bangalore &ndash; 560 082</div>
+      <div>Affiliated to Visvesvaraya Technological University, Belagavi and Approved by AICTE, New Delhi, NAAC A+</div>
+      <div style="margin-top: 10px; font-weight: bold;">2025-2026</div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: ABSTRACT ==================== -->
+  <div class="toc-page">
+    <h1 class="section-heading" style="text-align: center;">ABSTRACT</h1>
+    <p>
+      Web browsers are the primary gateway to enterprise cloud consoles, banking portals, and personal accounts, making browser extensions a high-value target for ethical hackers, malware analysts, and threat actors alike. Malicious or compromised extensions operate inside privileged browser contexts with access to Document Object Model (DOM) content, session cookies, network traffic, clipboard data, and even local operating system executables via Native Messaging. Because extensions update silently in the background, a previously benign utility can undergo an ownership buyout, expand its permissions (such as requesting <code>&lt;all_urls&gt;</code>), or inject obfuscated credential-exfiltration payloads without user awareness.
+    </p>
+    <p>
+      <strong>ExtensionLedger</strong> is a native Manifest V3 (MV3) defensive security auditing and threat forensics extension for Google Chrome and Microsoft Edge. It inspects live installed extensions via <code>chrome.management</code>, separates declared API permissions from website host permissions, and captures cryptographically integrity-hashed (SHA-256) baseline snapshots. A dual-axis Risk Engine decouples architectural <em>Exposure Level</em> (Limited, Broad, Extensive) from evidence-backed <em>Suspicion Level</em> under explicit evidentiary rules (Rules C1&ndash;C5) to eliminate false-positive alarms while detecting critical indicators such as developer signing key rotations, Web Store takedowns, and non-store sideloads.
+    </p>
+    <p>
+      Beyond continuous background auditing, ExtensionLedger provides an in-memory Package Forensics Analyzer supporting ZIP, CRX2, and CRX3 archives. Without executing untrusted code, it extracts embedded RSA/ECDSA developer public keys, scans minified JavaScript bundles, measures Shannon entropy for packed payloads, performs source-to-sink credential-to-network taint analysis, and deobfuscates Hex, Unicode, and Base64 strings. It also offers one-click threat containment (disable/uninstall), site-access hardening guides, security policy enforcement, and SIEM alert export, validated across 80 automated tests.
+    </p>
+  </div>
+
+  <!-- ==================== PAGE 3: TABLE OF CONTENTS ==================== -->
+  <div class="toc-page">
+    <h1 class="section-heading" style="text-align: center;">CONTENTS</h1>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 75%;">Topics</th>
+          <th style="width: 25%; text-align: center;">Page Number</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Abstract</strong></td>
+          <td style="text-align: center;">2</td>
+        </tr>
+        <tr>
+          <td><strong>1. Introduction</strong></td>
+          <td style="text-align: center;">4&ndash;5</td>
+        </tr>
+        <tr>
+          <td><strong>2. Objective</strong></td>
+          <td style="text-align: center;">6</td>
+        </tr>
+        <tr>
+          <td><strong>3. Identification of Real-Life Problem</strong></td>
+          <td style="text-align: center;">7&ndash;8</td>
+        </tr>
+        <tr>
+          <td><strong>4. Result</strong></td>
+          <td style="text-align: center;">9&ndash;14</td>
+        </tr>
+        <tr>
+          <td><strong>5. Conclusion</strong></td>
+          <td style="text-align: center;">15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== 1. INTRODUCTION ==================== -->
+  <h1 class="section-heading">1. Introduction</h1>
+  <p>
+    In modern cybersecurity and ethical hacking assessments, the web browser is no longer a passive document viewer; it is a full application runtime holding active OAuth tokens, session cookies, password vaults, and internal corporate dashboards. Browser extensions run inside this trusted boundary with elevated privileges that ordinary web pages cannot access. When abused, a single malicious extension can bypass Multi-Factor Authentication (MFA) by hijacking live session cookies, inject keyloggers into banking portals, or bridge browser sessions to local operating system commands via <code>nativeMessaging</code>.
+  </p>
+  <p>
+    Unlike traditional executables scanned by endpoint antivirus tools, browser extensions update silently in the background. A common real-world attack vector&mdash;known as <em>extension buyout</em> or <em>supply-chain hijacking</em>&mdash;occurs when threat actors purchase a reputable extension with thousands of users and push a weaponized update containing obfuscated JavaScript, Discord/Telegram exfiltration webhooks, or expanded host permissions.
+  </p>
+  <p>
+    <strong>ExtensionLedger</strong> is an ethical hacking and defensive browser forensics tool built as a Manifest V3 (MV3) extension for Google Chrome and Microsoft Edge. It empowers security analysts and end users to establish SHA-256 integrity-verified baselines of installed extensions, audit permission blast radius separately from malicious evidence, perform safe in-memory static and taint forensics on <code>.zip</code> and <code>.crx</code> packages, and rapidly contain threats.
+  </p>
+
+  <h2 class="sub-heading">1.1 Browser Extension Attack Vectors &amp; Defensive Architecture</h2>
+  <p>
+    ExtensionLedger is organized into four modular security layers designed for both live browser inspection and reproducible forensic analysis:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Security Module</th>
+        <th style="width: 72%;">Forensic &amp; Defensive Capabilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Inventory &amp; Context Probe</strong><br><code>browserApi.js</code>, <code>inventory.js</code></td>
+        <td>Queries live extensions via <code>chrome.management.getAll()</code>, separates API permissions from host permissions, identifies unpacked/sideloaded installs, and enforces guarded disable/uninstall actions.</td>
+      </tr>
+      <tr>
+        <td><strong>Drift &amp; Risk Engine</strong><br><code>differ.js</code>, <code>riskEngine.js</code></td>
+        <td>Detects version downgrades, API/host privilege escalation, developer signing key rotation, publisher changes, and store takedowns. Evaluates decoupled Exposure and Suspicion levels under Rules C1&ndash;C5.</td>
+      </tr>
+      <tr>
+        <td><strong>In-Memory Package Forensics</strong><br><code>zipReader.js</code>, <code>packageAnalyzer.js</code></td>
+        <td>Unwraps CRX2/CRX3 binary headers, extracts RSA/ECDSA developer public keys, splits minified single-line JS bundles, computes Shannon entropy, traces cookie-to-fetch taint flows, and decodes obfuscated strings.</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Ledger &amp; Containment</strong><br><code>storage.js</code>, <code>service-worker.js</code></td>
+        <td>Stores SHA-256 hashed baselines, 14-day review SLA timestamps, analyst allowlists, security policy rules, and JSON/CEF alert exports, with automated 12-hour background monitoring.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sub-heading">1.2 Zero-Execution Forensics &amp; MV3 Content Security Policy</h2>
+  <p>
+    Analyzing untrusted extension code requires strict isolation. ExtensionLedger never uses <code>eval()</code> or executes any inspected script. All ZIP/CRX decompression, Shannon entropy math, regex/taint scanning, and Hex/Unicode/Base64 deobfuscation run purely on in-memory text buffers. Furthermore, ExtensionLedger enforces Manifest V3 Content Security Policy (<code>script-src 'self'</code>) with zero inline HTML event handlers.
+  </p>
+
+  <!-- ==================== 2. OBJECTIVE ==================== -->
+  <div class="section-break"></div>
+  <h1 class="section-heading">2. Objective</h1>
+  <p>
+    The primary objective of the <strong>ExtensionLedger</strong> Ethical Hacking Mini Project is to build an accurate, transparent, and forensically sound browser extension security auditor capable of detecting real-world extension threats without generating false-positive noise. Specific objectives include:
+  </p>
+  <ol>
+    <li><strong>Attack-Surface Mapping &amp; Permission Separation:</strong> Accurately separate <code>chrome.management.ExtensionInfo.permissions</code> (API capabilities) from <code>hostPermissions</code> (website scope) so analysts can distinguish harmless utilities from high-blast-radius extensions.</li>
+    <li><strong>Cryptographic Baselining &amp; Supply-Chain Drift Detection:</strong> Capture SHA-256 integrity-hashed snapshots and detect silent permission creep, version rollbacks, unpacked sideloads, developer public key rotations, publisher transfers, and Web Store delistings.</li>
+    <li><strong>Evidence-Based Risk Classification (Rules C1&ndash;C5):</strong> Decouple <em>Exposure Level</em> from <em>Suspicion Level</em> so broad host access (<code>&lt;all_urls&gt;</code>) is accurately classified as an exposure metric rather than proof of malware, reserving <code>CRITICAL</code> alerts for concrete evidentiary rules.</li>
+    <li><strong>Static Package Forensics, Taint Tracking &amp; Deobfuscation:</strong> Parse <code>.zip</code>, <code>.crx</code> (CRX2/CRX3) files in memory, extract signing keys, scan minified single-line JavaScript bundles, detect <code>chrome.cookies</code>/<code>localStorage</code> &rarr; <code>fetch</code>/<code>WebSocket</code> taint chains, and decode obfuscated payloads.</li>
+    <li><strong>Rapid Threat Containment &amp; Hardening:</strong> Enable one-click extension disabling, single-confirmation native uninstallation, batch triage, Native Messaging OS path inspection (macOS/Windows), and step-by-step Site Access Hardening (&ldquo;On click&rdquo; restriction).</li>
+  </ol>
+
+  <h2 class="sub-heading">2.1 Ethical Auditing &amp; Epistemic Honesty Principles</h2>
+  <ul>
+    <li><strong>No Fabricated Scan Results:</strong> ExtensionLedger never injects synthetic sample extensions when live browser APIs are unavailable or when zero extensions are installed.</li>
+    <li><strong>Explicit Blind-Spot Disclosure:</strong> Every security dossier documents what static client-side inspection cannot observe (e.g., encrypted runtime HTTPS payloads or remote command-and-control server logic).</li>
+    <li><strong>Respecting Browser Safeguards:</strong> Uninstallation always triggers Chrome&rsquo;s native confirmation dialog via <code>chrome.management.uninstall()</code> without bypassing browser security controls.</li>
+  </ul>
+
+  <!-- ==================== 3. IDENTIFICATION OF REAL-LIFE PROBLEM ==================== -->
+  <div class="section-break"></div>
+  <h1 class="section-heading">3. Identification of Real-Life Problem</h1>
+  <p>
+    During ethical hacking and endpoint security assessments, browser extensions consistently emerge as a critical yet poorly monitored attack surface:
+  </p>
+
+  <h2 class="sub-heading">3.1 Silent Extension Buyouts &amp; Supply-Chain Hijacking</h2>
+  <p>
+    Attackers frequently acquire popular extensions from original developers and push malicious updates through official Web Store auto-update channels. These updates often rotate the developer signing key, alter publisher identity, or silently add <code>cookies</code>, <code>scripting</code>, and <code>&lt;all_urls&gt;</code> permissions. Without a cryptographic baseline ledger, users have no visibility into when or how an extension&rsquo;s privileges changed.
+  </p>
+
+  <h2 class="sub-heading">3.2 Credential Hijacking, Offscreen Scraping &amp; Native Messaging Abuse</h2>
+  <p>
+    Combining sensitive APIs creates high-severity composite attack chains: <code>cookies</code> + <code>webRequest</code> enables silent session hijacking; <code>offscreen</code> + <code>&lt;all_urls&gt;</code> allows hidden background DOM scraping in Manifest V3; <code>debugger</code> + <code>tabs</code> grants full DevTools memory/DOM instrumentation; and <code>nativeMessaging</code> bridges browser data directly to local OS executables.
+  </p>
+
+  <h2 class="sub-heading">3.3 Obfuscated &amp; Minified Malicious Payloads</h2>
+  <p>
+    Malicious extension authors conceal exfiltration URLs (such as Discord webhooks or Telegram Bot APIs) using Hex escapes (<code>\x68\x74...</code>), Unicode escapes, Base64 <code>atob()</code> droppers, and single-line minified bundles exceeding 5,000 characters&mdash;which cause naive line-by-line regex scanners to skip the payload entirely.
+  </p>
+
+  <h2 class="sub-heading">3.4 Evidentiary Security Rules &amp; Threat Mitigation Matrix</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 26%;">Threat / Rule</th>
+        <th style="width: 74%;">Detection Mechanism &amp; Ethical Hacking Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Rule C1 &amp; C3</strong><br>Exfiltration &amp; Obfuscation</td>
+        <td>Detects Discord/Telegram webhooks, <code>eval(atob(...))</code>, source-to-sink cookie-to-fetch taint flows, and high Shannon entropy (&ge; 5.8) even inside minified bundles, with inline deobfuscation preview.</td>
+      </tr>
+      <tr>
+        <td><strong>Rule C2 &amp; C4</strong><br>Runtime Instrumentation</td>
+        <td>Flags composite <code>debugger</code> + <code>tabs</code> instrumentation and critical API expansions (<code>nativeMessaging</code>, <code>webRequestBlocking</code>, <code>proxy</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Rule C5</strong><br>Key Rotation / Buyout</td>
+        <td>Raises a Critical Ownership Transfer Advisory if a developer signing key fingerprint changes or if an extension is delisted from the Chrome Web Store.</td>
+      </tr>
+      <tr>
+        <td><strong>False-Positive Fatigue</strong></td>
+        <td>Separates Exposure from Suspicion so legitimate <code>&lt;all_urls&gt;</code> tools are rated <em>Broad/Medium Exposure</em> rather than malicious.</td>
+      </tr>
+      <tr>
+        <td><strong>Hardening &amp; Containment</strong></td>
+        <td>Provides one-click Disable/Enable, Native Messaging host file path guides (macOS/Windows), and Site Access Hardening deep links (<code>chrome://extensions/?id=...</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 4. RESULT ==================== -->
+  <div class="section-break"></div>
+  <h1 class="section-heading">4. Result</h1>
+  <p>
+    <strong>ExtensionLedger</strong> was built and verified as a complete Manifest V3 defensive security extension featuring a dark-glassmorphism Security Dashboard, a compact Toolbar Popup, a 12-hour background auditing Service Worker, and an automated verification suite of <strong>80 passing tests (0 failures)</strong>.
+  </p>
+
+  <div class="figure-block">
+    <img src="report-screenshots/01_watchlist_dashboard.png" alt="ExtensionLedger Watchlist Dashboard">
+    <div class="figure-caption">Figure 4.1: Extension Watchlist &amp; Dossier showing Exposure Breakdown Bar, Quick-Filter Chips, Dual Exposure/Suspicion Badges, and Collapsible Permission Accordions.</div>
+  </div>
+  <p>
+    As shown in Figure 4.1, the Watchlist separates declared API permissions from host permissions, visualizes browser-wide exposure distribution, and allows analysts to filter by Pending Drift, Extensive Exposure, Suspicious indicators, Non-Store sideloads, Disabled state, or Allowlisted extensions.
+  </p>
+
+  <div class="figure-block">
+    <img src="report-screenshots/02_security_investigation.png" alt="Security Investigation Center">
+    <div class="figure-caption">Figure 4.2: Security Investigation Center displaying Policy Violations, Drift Findings, SLA Overdue Badges, Concrete Evidence, and System Blind Spots.</div>
+  </div>
+
+  <div class="figure-block">
+    <img src="report-screenshots/03_change_timeline.png" alt="Change Intelligence Timeline">
+    <div class="figure-caption">Figure 4.3: Change Intelligence Timeline providing a chronological audit trail of permission expansions, new installations, and version transitions.</div>
+  </div>
+
+  <div class="figure-block">
+    <img src="report-screenshots/04_package_analyzer.png" alt="In-Memory Package Analyzer">
+    <div class="figure-caption">Figure 4.4: In-Memory Package Forensics Analyzer comparing baseline and target extension archives for permission deltas, file changes, and suspicious code leads.</div>
+  </div>
+
+  <div class="figure-block">
+    <img src="report-screenshots/05_secops_policy_modal.png" alt="SecOps Policy and SIEM Webhook Modal">
+    <div class="figure-caption">Figure 4.5: Security Policy Rules &amp; SIEM Alert Export Modal with Live JSON/CEF Payload Preview.</div>
+  </div>
+
+  <div class="figure-block figure-popup">
+    <img src="report-screenshots/06_toolbar_popup.png" alt="ExtensionLedger Toolbar Popup">
+    <div class="figure-caption">Figure 4.6: Browser Toolbar Popup displaying live drift alerts, search, Pending/All view switcher, and one-click Disable containment.</div>
+  </div>
+
+  <h2 class="sub-heading">4.1 Automated Security Test Suite Verification</h2>
+  <p>
+    All detection rules, binary CRX2/CRX3 parsers, taint heuristics, and Manifest V3 Content Security Policy checks were verified using the Node.js test runner (<code>npm test</code>):
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Test Suite</th>
+        <th style="width: 66%;">Verified Security &amp; Forensic Capabilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>e2eAndCrxSla.test.js</code></td>
+        <td>CRX3/CRX2 header unwrapping &amp; RSA/ECDSA key extraction, &gt;6000-char minified JS taint scanning, 14-day review SLA tracking, alert deduplication, and MV3 CSP compliance.</td>
+      </tr>
+      <tr>
+        <td><code>ownershipAndEnterprise.test.js</code></td>
+        <td>Rule C5 developer key rotation alerts, publisher/store takedown drift, <code>setExtensionEnabled</code> guards, cookie-to-fetch taint detection, deobfuscator preview, JSON/CEF alert formatting.</td>
+      </tr>
+      <tr>
+        <td><code>riskEngine.test.js</code> &amp; <code>permissionClassification.test.js</code></td>
+        <td>Decoupled Exposure vs. Suspicion scoring, non-malice calibration for <code>&lt;all_urls&gt;</code>, Rules C1&ndash;C4 verification, and accurate API vs. host permission separation.</td>
+      </tr>
+      <tr>
+        <td><code>svgRegression.test.js</code> &amp; <code>uninstallAction.test.js</code></td>
+        <td>Validates all inline/dynamic SVG paths and verifies single native <code>chrome.management.uninstall</code> confirmation &amp; cancellation behavior.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="code-summary">&gt; extensionledger@1.0.0 test
+&gt; node --test tests/*.test.js
+
+ℹ tests 80
+ℹ suites 0
+ℹ pass 80
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 437.93</div>
+
+  <!-- ==================== 5. CONCLUSION ==================== -->
+  <div class="section-break"></div>
+  <h1 class="section-heading">5. Conclusion</h1>
+  <p>
+    <strong>ExtensionLedger</strong> demonstrates how defensive ethical hacking and endpoint forensics can be applied directly inside the browser to neutralize extension-based attack vectors. By combining SHA-256 baseline integrity verification, continuous permission-drift auditing, CRX2/CRX3 signing key inspection, source-to-sink taint analysis on minified JavaScript, and inline payload deobfuscation, the system closes a major visibility gap in browser security.
+  </p>
+  <p>
+    Its dual-axis Risk Engine eliminates false-positive alarm fatigue by separating technical <em>Exposure</em> from concrete <em>Suspicion</em> under explicit Rules C1&ndash;C5, while one-click disablement, native uninstallation, and site-access hardening empower users to contain threats immediately. Verified by 80 passing automated tests and zero MV3 CSP violations, ExtensionLedger provides a practical, transparent security auditing platform for modern Chromium browsers.
+  </p>
+
+  <h2 class="sub-heading">5.1 Future Enhancements</h2>
+  <ul>
+    <li><strong>Automated Chrome Web Store Reputation Polling:</strong> Optional opt-in checks against public Web Store metadata to detect delisted, removed, or abandoned extensions automatically.</li>
+    <li><strong>Abstract Syntax Tree (AST) Taint Graph:</strong> Upgrading the statement-splitting scanner to a full JavaScript AST walker for inter-procedural data-flow tracking across bundled modules.</li>
+    <li><strong>Cross-Extension Communication Auditing:</strong> Inspecting <code>externally_connectable</code> and <code>runtime.onMessageExternal</code> attack surfaces between installed extensions and web origins.</li>
+  </ul>
+
+</body>
+</html>
